@@ -300,10 +300,10 @@ class ModelMatch(nn.Module):
         selected_indices = random.sample(all_indices, L) 
         
         for t in target:
-            t = random.randint(0, len(self.context_text)-1)
+            # t = random.randint(0, len(self.context_text)-1) # for ablation study
             context_text = self.context_text[t][random.randint(0, 9)]
             context_text = context_text[:1] + context_text[2:3] + context_text[4:]
-            random.shuffle(context_text)
+            # random.shuffle(context_text) # for ablation study
             format_str = prompt_text.replace("[MASK]", "{}")
             texts.append(format_str.format(*context_text))
             
